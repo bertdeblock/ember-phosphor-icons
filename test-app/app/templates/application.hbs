@@ -4,4 +4,10 @@
 
 {{outlet}}
 
-<PhCoin @size="32" @color="darkorchid" @weight="duotone" />
+{{#each (array this.phosphorIcons)}}
+  {{this.time "Render Icons"}}
+  {{#each this.phosphorIcons as |PhosphorIcon|}}
+    <PhosphorIcon @color="darkorchid" @size="32" @weight="duotone" />
+  {{/each}}
+  {{this.timeEnd "Render Icons"}}
+{{/each}}

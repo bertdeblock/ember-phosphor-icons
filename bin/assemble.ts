@@ -89,10 +89,10 @@ function generateComponents(mappings: Record<string, Record<string, string>>) {
     const name = pascalize(icon);
 
     const content = Object.entries(variants)
-      .map(([variant, content], index) => {
-        return `\n      {{#if (this.eq this.weight "${variant}")}}<g>${content}</g>{{/if}}`;
+      .map(([variant, content], index, array) => {
+        return `{{${index ? "else if" : "#if"} (this.eq this.weight "${variant}")}}\n        <g>${content}</g>${index < array.length - 1 ? "" : "\n      {{/if}}"}`;
       })
-      .join("");
+      .join("\n      ");
 
     const componentString = `\
 /* GENERATED FILE */
