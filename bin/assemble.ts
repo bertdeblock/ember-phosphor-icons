@@ -90,30 +90,33 @@ function generateComponents(mappings: Record<string, Record<string, string>>) {
 
     const content = Object.entries(variants)
       .map(([variant, content], index, array) => {
-        return `{{${index ? "else if" : "#if"} (this.eq this.weight "${variant}")}}\n        <g>${content}</g>${index < array.length - 1 ? "" : "\n      {{/if}}"}`;
+        return `{{${index ? "else if" : "#if"} (_weight @weight "${variant}")}}\n      <g>${content}</g>${index < array.length - 1 ? "" : "\n    {{/if}}"}`;
       })
-      .join("\n      ");
+      .join("\n    ");
 
     const componentString = `\
 /* GENERATED FILE */
-import PhIcon from '../ph-icon.ts';
+import type { TOC } from '@ember/component/template-only';
+import { _color, _mirrored, _size, _weight, type PhIconSignature } from '../ph-icon.ts';
 
-export default class Ph${name} extends PhIcon {
-  <template>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 256 256"
-      width={{this.size}}
-      height={{this.size}}
-      fill={{this.color}}
-      transform={{this.mirrored}}
-      ...attributes
-    >
-      {{yield}}
-      ${content}
-    </svg>
-  </template>
-}
+export interface Ph${name}Signature extends PhIconSignature {}
+
+const Ph${name}: TOC<Ph${name}Signature> = <template>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 256 256"
+    width={{_size @size}}
+    height={{_size @size}}
+    fill={{_color @color}}
+    transform={{_mirrored @mirrored}}
+    ...attributes
+  >
+    {{yield}}
+    ${content}
+  </svg>
+</template>;
+
+export default Ph${name};
 `;
     try {
       fs.writeFileSync(

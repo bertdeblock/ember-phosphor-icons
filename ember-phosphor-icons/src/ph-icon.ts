@@ -1,6 +1,4 @@
-import Component from '@glimmer/component';
-
-interface PhIconSignature {
+export interface PhIconSignature {
   Args: {
     /**
      * Icon weight/style. Can also be used, for example, to "toggle" an icon's state: a rating component.
@@ -25,29 +23,26 @@ interface PhIconSignature {
   Element: SVGElement;
 }
 
-export default class PhIcon extends Component<PhIconSignature> {
-  get weight() {
-    return this.args.weight ?? 'regular';
-  }
+export const _color = (value: string | undefined): string => {
+  return value ?? 'currentColor';
+};
 
-  get size() {
-    return this.args.size ?? '1em';
-  }
+export const _mirrored = (value: boolean | undefined): string | undefined => {
+  const contextMirrored = value ?? false;
 
-  get color() {
-    return this.args.color ?? 'currentColor';
-  }
+  return value !== undefined
+    ? value
+      ? 'scale(-1, 1)'
+      : undefined
+    : contextMirrored
+      ? 'scale(-1, 1)'
+      : undefined;
+};
 
-  get mirrored() {
-    const contextMirrored = this.args.mirrored ?? false;
-    return this.args.mirrored !== undefined
-      ? this.args.mirrored
-        ? 'scale(-1, 1)'
-        : undefined
-      : contextMirrored
-        ? 'scale(-1, 1)'
-        : undefined;
-  }
+export const _size = (value: string | number | undefined): string | number => {
+  return value ?? '1em';
+};
 
-  eq = (a: string, b: string) => a === b;
-}
+export const _weight = (value: string | undefined, weight: string): boolean => {
+  return (value ?? 'regular') === weight;
+};
